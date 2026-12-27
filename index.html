@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F2 Designer — Two Minds. One Creative Vision.</title>
+  <meta name="description" content="F2 Designer is a creative design and digital development studio by Aravinth & Rizvana: websites, logos, graphic design and branding." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono&family=Ubuntu:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090d;
+      --surface: #1c1c27;
+      --surface-inner: #14141c;
+      --border: #303035;
+      --border-strong: #47464b;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --lime: #b8ff5c;
+      --lime-soft: #b8ff5c66;
+      --purple: #8b5cf6;
+      --purple-soft: #8b5cf680;
+      --on-lime: #102000;
+      --radius-pill: 9999px;
+      --container: 1280px;
+      --gutter: 32px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Ubuntu', system-ui, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    p { margin: 0; }
+    h1, h2, h3 { margin: 0; font-weight: 700; }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      width: 100%;
+    }
+
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 44px;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+    }
+    .section {
+      border-top: 1px solid var(--border);
+      padding: 97px 0 96px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .section-head-text { display: flex; flex-direction: column; gap: 4px; }
+    .section-head p.lead {
+      max-width: 448px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-pill);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.25px;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible, .tab:focus-visible, .icon-btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 2px;
+    }
+    .btn-primary { background: var(--lime); color: var(--on-lime); padding: 14px 32px; }
+    .btn-primary.compact { padding: 10px 24px; }
+    .btn-ghost { background: var(--surface); border-color: var(--border-strong); color: var(--text); padding: 15px 33px; }
+    .btn-ghost.compact { background: var(--surface-inner); border-color: var(--border-strong); padding: 15px 33px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 13, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 6px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #1c1c27;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+    }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+    .primary-nav { display: flex; gap: 32px; align-items: center; }
+    .primary-nav a {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      transition: color .2s ease;
+    }
+    .primary-nav a:hover, .primary-nav a.active { color: var(--text); }
+    .header-cta {
+      background: var(--lime);
+      color: var(--on-lime);
+      padding: 10px 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.25px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      place-items: center;
+    }
+    .menu-toggle .material-symbols-outlined { font-size: 22px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 1024px;
+      display: flex;
+      align-items: center;
+      padding: 96px 0 80px;
+      background-image:
+        linear-gradient(90deg, rgba(48,48,53,.25) 1.5625%, rgba(48,48,53,0) 1.5625%),
+        linear-gradient(180deg, rgba(48,48,53,.25) 1.5625%, rgba(48,48,53,0) 1.5625%);
+      background-size: 64px 64px;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 560px; height: 560px;
+      top: -96px; right: 0;
+      background: radial-gradient(circle, rgba(139,92,246,.18) 0%, rgba(139,92,246,.04) 45%, rgba(139,92,246,0) 70%);
+    }
+    .hero::after {
+      width: 420px; height: 420px;
+      bottom: 0; left: -96px;
+      background: radial-gradient(circle, rgba(184,255,92,.12) 0%, rgba(184,255,92,0) 65%);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-copy {
+      grid-column: 1 / span 7;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 9px 17px;
+    }
+    .badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+    .badge span {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 72px;
+      line-height: 76px;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 40px #8b5cf62e, 0 12px 32px #09090de6;
+    }
+    .hero h1 .accent { color: var(--lime); }
+    .hero-sub {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .hero-ctas .btn-primary { gap: 8px; }
+    .hero-positioning {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      border-top: 1px solid var(--border);
+      padding-top: 17px;
+    }
+    .positioning-item { display: flex; flex-direction: column; gap: 2px; }
+    .positioning-item .label {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      color: var(--lime);
+      text-transform: uppercase;
+    }
+    .positioning-item .value {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: .1px;
+    }
+
+    .hero-visual {
+      grid-column: 8 / span 5;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-self: center;
+      overflow: hidden;
+    }
+    .mockup-frame {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(139,92,246,.35), transparent 55%),
+        radial-gradient(circle at 75% 70%, rgba(184,255,92,.22), transparent 50%),
+        linear-gradient(135deg, #14141c, #1c1c27 60%, #0b0b11);
+      display: grid;
+      place-items: center;
+    }
+    .mockup-frame .mockup-caption {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      padding: 16px;
+    }
+    .capability-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .capability {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 17px;
+    }
+    .capability .material-symbols-outlined { color: var(--lime); font-size: 20px; }
+    .capability .cap-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 18px;
+      white-space: nowrap;
+    }
+    .capability .cap-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Services */
+    .section.services { background: var(--surface-inner); }
+    .services-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 24px;
+    }
+    .services-row {
+      display: flex;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .service-card {
+      flex: 1 1 0;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 33px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .service-card.featured-lime { border-color: var(--lime-soft); border-radius: 24px; padding: 33px; gap: 24px; }
+    .service-card.featured-purple { border-color: var(--purple-soft); border-radius: 24px; padding: 33px; gap: 24px; }
+    .service-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .service-number {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      letter-spacing: .5px;
+      color: var(--lime);
+    }
+    .service-card.featured-purple .service-number { color: var(--purple); }
+    .service-icon { font-size: 28px; color: var(--lime); }
+    .service-card.featured-purple .service-icon { color: var(--purple); }
+    .service-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      letter-spacing: -.75px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .service-card h3.small { font-size: 22px; letter-spacing: 0; font-weight: 700; }
+    .service-card .desc {
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .service-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 17px;
+    }
+    .service-list.single-col { grid-template-columns: 1fr; }
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 22px;
+      color: var(--text);
+      font-size: 14px;
+      letter-spacing: .1px;
+      margin-bottom: 8px;
+    }
+    .service-list li .material-symbols-outlined { color: var(--lime); font-size: 16px; }
+    .service-card.featured-purple .service-list li .material-symbols-outlined { color: var(--purple); }
+    .service-card-compact {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 33px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .service-card-compact h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    .service-card-compact ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+    }
+    .service-card-compact li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .service-card-compact li .material-symbols-outlined { color: var(--muted); font-size: 16px; }
+
+    /* Portfolio */
+    .portfolio-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .portfolio-head .section-head-text { max-width: 623px; }
+    .portfolio-head p.lead { color: var(--muted); font-size: 16px; }
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 9px 17px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: .5px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .tab[aria-selected="true"] {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--on-lime);
+      padding: 8px 16px;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 475px;
+      transition: border-color .2s ease;
+    }
+    .project:hover { border-color: var(--border-strong); }
+    .project[hidden] { display: none; }
+    .project-media {
+      position: relative;
+      height: 288px;
+      background: var(--surface-inner);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .project-media .media-placeholder {
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(139,92,246,.3), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(184,255,92,.18), transparent 55%),
+        linear-gradient(135deg, #14141c, #1c1c27 60%, #0b0b11);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      padding: 16px;
+    }
+    .project-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(9,9,13,.9);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      background: var(--surface);
+    }
+    .project-body h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .project-body p { color: var(--muted); font-size: 16px; }
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .project-footer .slot {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .view-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--lime);
+    }
+    .view-link .material-symbols-outlined { font-size: 16px; }
+
+    /* Team */
+    .team-grid {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      padding-top: 16px;
+    }
+    .team-card {
+      flex: 1 1 0;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+    .team-portrait {
+      height: 336px;
+      background: var(--surface-inner);
+      position: relative;
+      margin: 1px;
+      border-radius: 23px 23px 0 0;
+      overflow: hidden;
+    }
+    .team-portrait .media-placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(139,92,246,.22), transparent 55%),
+        linear-gradient(180deg, #14141c, #09090d);
+    }
+    .team-info {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      background: var(--bg);
+      margin: 0 1px 1px;
+      border-radius: 0 0 23px 23px;
+      height: 225px;
+    }
+    .team-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .team-name-row h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      letter-spacing: -.75px;
+      text-transform: uppercase;
+    }
+    .role-pill {
+      background: var(--surface-inner);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .skill {
+      background: var(--surface-inner);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+      font-size: 13px;
+      letter-spacing: .1px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .socials {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 17px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+    .socials a {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--muted);
+      transition: color .2s ease;
+    }
+    .socials a:hover { color: var(--lime); }
+
+    .team-statement {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 33px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .team-statement .max-text { max-width: 768px; display: flex; flex-direction: column; gap: 12px; }
+    .team-statement h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: -.25px;
+      color: var(--lime);
+      line-height: 1.2;
+    }
+    .team-statement p { color: var(--muted); font-size: 16px; }
+    .team-statement .btn-primary { flex-shrink: 0; }
+
+    /* Process */
+    .process {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 40px;
+    }
+    .process::before {
+      content: "";
+      position: absolute;
+      top: 40px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .process-step {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 33px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 174px;
+      text-align: left;
+      color: var(--text);
+      cursor: default;
+    }
+    .process-step.active { border-color: var(--lime); }
+    .process-step .step-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      letter-spacing: .5px;
+      color: var(--lime);
+    }
+    .process-step h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .process-step p { color: var(--muted); font-size: 14px; max-width: 220px; }
+
+    /* Advantage */
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 16px;
+    }
+    .advantage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 33px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .advantage-card .material-symbols-outlined {
+      font-size: 28px;
+      color: var(--lime);
+      margin-bottom: 8px;
+    }
+    .advantage-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .advantage-card p { color: var(--muted); font-size: 14px; }
+
+    /* Testimonials */
+    .section.testimonials { padding-left: 128px; padding-right: 128px; }
+    .testimonial-wrap { max-width: 1024px; margin: 0 auto; }
+    .testimonial-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .testimonial-controls { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color .2s ease;
+    }
+    .icon-btn:hover { border-color: var(--lime); }
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 49px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .testimonial-card .placeholder-tag {
+      align-self: flex-start;
+      background: var(--surface-inner);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .testimonial-quote {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 30px;
+      color: var(--text);
+    }
+    .testimonial-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 17px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .testimonial-footer .who { display: flex; flex-direction: column; }
+    .testimonial-footer .who strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: .1px;
+    }
+    .testimonial-footer .who span { color: var(--muted); font-size: 14px; }
+    .testimonial-footer .counter {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .75px;
+      color: var(--lime);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px;
+      align-items: start;
+      padding-top: 16px;
+    }
+    .contact-left {
+      grid-column: 1 / span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+    .contact-intro { display: flex; flex-direction: column; gap: 16px; }
+    .contact-intro h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 44px;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+    }
+    .contact-intro p { color: var(--muted); font-size: 18px; }
+    .contact-people { display: flex; flex-direction: column; gap: 16px; }
+    .person-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .person-card .name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: .1px;
+    }
+    .person-card a {
+      font-size: 14px;
+      color: var(--muted);
+      transition: color .2s ease;
+    }
+    .person-card a:hover { color: var(--lime); }
+
+    .enquiry {
+      grid-column: 6 / span 7;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 33px;
+    }
+    .enquiry form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: .5px;
+    }
+    .control {
+      background: var(--surface-inner);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 17px;
+      width: 100%;
+      position: relative;
+    }
+    .control input, .control textarea, .control select {
+      background: transparent;
+      border: 0;
+      width: 100%;
+      font-size: 16px;
+      color: var(--text);
+      padding: 0;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .control input::placeholder, .control textarea::placeholder { color: #6b6b74; }
+    .control:focus-within { border-color: var(--lime); }
+    .control.select-control {
+      padding: 13px 17px;
+      cursor: pointer;
+    }
+    .control.select-control select { cursor: pointer; }
+    .control.select-control .material-symbols-outlined {
+      position: absolute;
+      right: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 24px;
+      color: var(--muted);
+    }
+    .control.textarea-control { padding: 13px 17px 17px; }
+    .control.textarea-control textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding-top: 4px;
+    }
+    .form-actions .btn-primary { padding: 14px 32px; }
+    .form-actions .btn-primary .material-symbols-outlined { font-size: 16px; }
+    .whatsapp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-inner);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 15px 33px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: .25px;
+      transition: border-color .2s ease;
+    }
+    .whatsapp-link:hover { border-color: var(--lime); }
+    .whatsapp-link .material-symbols-outlined { font-size: 16px; color: var(--lime); }
+    .form-note { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+    .form-status { grid-column: 1 / -1; color: var(--lime); font-size: 14px; min-height: 0; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 49px 0 48px;
+      background: var(--bg);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 4px; max-width: 453px; }
+    .footer-brand .brand-name { font-size: 28px; letter-spacing: -.25px; }
+    .footer-brand .tagline { color: var(--lime); font-size: 16px; }
+    .footer-brand .services-line { color: var(--muted); font-size: 14px; }
+    .footer-nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .footer-nav a {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--muted);
+      transition: color .2s ease;
+    }
+    .footer-nav a:hover { color: var(--text); }
+    .footer-bottom {
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      padding-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom .copy { color: var(--muted); font-size: 14px; }
+    .footer-bottom .socials { border-top: 0; padding-top: 0; margin-top: 0; }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .header-inner { padding: 0 24px; }
+      .primary-nav { gap: 24px; }
+      .hero h1 { font-size: 60px; line-height: 66px; }
+      .section-title, .contact-intro h2 { font-size: 40px; }
+    }
+
+    @media (max-width: 1024px) {
+      :root { --gutter: 24px; }
+      .primary-nav, .header-cta { display: none; }
+      .menu-toggle { display: grid; }
+      .site-header.open .primary-nav {
+        display: flex;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 24px 20px;
+      }
+      .site-header.open .primary-nav a { padding: 12px 0; width: 100%; border-bottom: 1px solid var(--border); font-size: 15px; }
+      .site-header.open .header-cta-mobile { display: inline-flex; }
+      .header-cta-mobile { display: none; }
+
+      .hero { min-height: auto; padding: 72px 0 72px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy, .hero-visual { grid-column: 1 / -1; }
+      .hero h1 { font-size: 56px; line-height: 60px; letter-spacing: -1.5px; }
+      .services-row { flex-direction: column; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .team-grid { flex-direction: column; align-items: stretch; }
+      .team-info { height: auto; }
+      .process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .process::before { display: none; }
+      .advantage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section.testimonials { padding-left: var(--gutter); padding-right: var(--gutter); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-left, .enquiry { grid-column: 1 / -1; }
+      .contact-left { gap: 48px; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .hero h1 { font-size: 44px; line-height: 50px; letter-spacing: -1px; }
+      .hero-sub { font-size: 16px; }
+      .hero-positioning { grid-template-columns: 1fr; gap: 12px; }
+      .section-head, .portfolio-head, .testimonial-head { flex-direction: column; align-items: flex-start; }
+      .section-title, .contact-intro h2 { font-size: 34px; }
+      .service-card h3 { font-size: 28px; }
+      .service-list, .service-card-compact ul { grid-template-columns: 1fr; }
+      .team-name-row h3 { font-size: 30px; }
+      .team-statement { padding: 24px; }
+      .team-statement h3 { font-size: 22px; }
+      .process { grid-template-columns: 1fr; }
+      .advantage-grid { grid-template-columns: 1fr; }
+      .testimonial-card { padding: 28px; }
+      .testimonial-quote { font-size: 18px; line-height: 1.5; }
+      .enquiry { padding: 24px; }
+      .enquiry form { grid-template-columns: 1fr; }
+      .field.full, .form-actions, .form-note, .form-status { grid-column: 1; }
+      .footer-top { flex-direction: column; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .capability-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --gutter: 20px; }
+      .header-inner { padding: 0 20px; }
+      .hero h1 { font-size: 36px; line-height: 42px; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-ghost, .whatsapp-link { justify-content: center; }
+      .hero-visual { padding: 6px; }
+      .team-statement .btn-primary { width: 100%; }
+      .project-footer { flex-wrap: wrap; gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  
+    /* ---------- Added: form states ---------- */
+    .req { color: var(--coral, #b8ff5c); }
+    .form-status { min-height: 1.5em; }
+    .form-status.is-error { color: #ff8a7a; }
+    .btn:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+    .btn.is-loading .material-symbols-outlined { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- Added: glassmorphism ---------- */
+    .capability, .advantage-card, .team-statement, .person-card, .enquiry {
+      background: rgba(28, 28, 39, .72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    /* ---------- Added: floating mockups ---------- */
+    .mockup-frame { animation: floatY 6s ease-in-out infinite; }
+    .capability { animation: floatY 7s ease-in-out infinite; }
+    .capability:nth-child(2) { animation-delay: -3s; }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* ---------- Added: logo animation ---------- */
+    .brand-mark { transition: transform .4s ease, border-color .3s ease; }
+    .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.05); border-color: var(--lime); }
+    .brand-mark svg circle { animation: logoPulse 4s ease-in-out infinite; }
+    .brand-mark svg circle:nth-child(2) { animation-delay: -2s; }
+    @keyframes logoPulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+    /* ---------- Added: hover states ---------- */
+    .service-card, .service-card-compact, .advantage-card, .process-step {
+      transition: transform .3s ease, border-color .3s ease;
+    }
+    .service-card:hover, .service-card-compact:hover, .advantage-card:hover, .process-step:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+    .project { transition: transform .3s ease, border-color .3s ease; }
+    .project:hover { transform: translateY(-4px); }
+
+    /* ---------- Added: scroll reveal ---------- */
+    html.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    html.js .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mockup-frame, .capability, .brand-mark svg circle { animation: none !important; }
+      html.js .reveal { opacity: 1; transform: none; transition: none; }
+      .service-card:hover, .service-card-compact:hover, .advantage-card:hover, .process-step:hover, .project:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="F2 Designer home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="9" cy="12" r="6" stroke="#b8ff5c" stroke-width="2"/>
+            <circle cx="15" cy="12" r="6" stroke="#8b5cf6" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-name">F2 DESIGNER</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#top" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="header-cta-mobile btn-primary compact" style="display:none;">Let's Talk</a>
+      </nav>
+
+      <a href="#contact" class="header-cta">Let's Talk</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>F2 Designer — Two Minds. One Creative Vision.</span>
+          </div>
+
+          <h1 id="hero-title">
+            WE DESIGN.<br />
+            WE DEVELOP.<br />
+            WE <span class="accent">CREATE</span>.
+          </h1>
+
+          <p class="hero-sub">
+            Creative websites, unique brand identities, and powerful visual designs that help
+            businesses stand out in the digital world.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">
+              <span>Let's Start a Project</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#portfolio" class="btn btn-ghost compact">
+              <span>Explore Our Work</span>
+            </a>
+          </div>
+
+          <div class="hero-positioning">
+            <div class="positioning-item">
+              <span class="label">Creative Duo</span>
+              <span class="value">Aravinth &amp; Rizvana</span>
+            </div>
+            <div class="positioning-item">
+              <span class="label">Disciplines</span>
+              <span class="value">Web, Logo &amp; Brand</span>
+            </div>
+            <div class="positioning-item">
+              <span class="label">Studio Model</span>
+              <span class="value">Direct Partner Collaboration</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-visual" aria-label="Featured work showcase">
+          <div class="mockup-frame" role="img" aria-label="Floating website mockups, logo badges and poster compositions">
+            <span class="mockup-caption">3D floating website mockups, logo badges &amp; poster compositions</span>
+          </div>
+          <div class="capability-cards">
+            <div class="capability">
+              <span class="material-symbols-outlined" aria-hidden="true">web</span>
+              <div>
+                <div class="cap-title">Web Mockups</div>
+                <div class="cap-sub">Responsive UI</div>
+              </div>
+            </div>
+            <div class="capability">
+              <span class="material-symbols-outlined" aria-hidden="true">branding_watermark</span>
+              <div>
+                <div class="cap-title">Brand Marks</div>
+                <div class="cap-sub">Logo &amp; Posters</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="eyebrow">What we do</span>
+            <h2 class="section-title" id="services-title">Creative Services</h2>
+          </div>
+          <p class="lead">
+            End-to-end digital craftsmanship led by both creative partners, anchored by high-converting
+            websites and distinctive brand identities.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Row 1: featured 01 & 02 -->
+          <div class="services-row">
+            <article class="service-card featured-lime">
+              <div class="service-card-head">
+                <span class="service-number">01 — FEATURED SERVICE</span>
+                <span class="material-symbols-outlined service-icon" aria-hidden="true">code_blocks</span>
+              </div>
+              <h3>WEBSITE DEVELOPMENT</h3>
+              <p class="desc">Fast, responsive, conversion-driven websites engineered with modern frontend architecture and tailored visual storytelling.</p>
+              <ul class="service-list">
+                <li><span class="material-symbols-outlined">check_circle</span>Business Websites</li>
+                <li><span class="material-symbols-outlined">check_circle</span>Portfolio Websites</li>
+                <li><span class="material-symbols-outlined">check_circle</span>Landing Pages</li>
+                <li><span class="material-symbols-outlined">check_circle</span>Responsive Web Design</li>
+                <li><span class="material-symbols-outlined">check_circle</span>Website Redesign</li>
+              </ul>
+            </article>
+
+            <article class="service-card featured-purple">
+              <div class="service-card-head">
+                <span class="service-number">02 — FEATURED SERVICE</span>
+                <span class="material-symbols-outlined service-icon" aria-hidden="true">palette</span>
+              </div>
+              <h3>LOGO DESIGN &amp; BRANDING</h3>
+              <p class="desc">Memorable brand marks and cohesive identity systems built to give your business unmistakable recognition across every medium.</p>
+              <ul class="service-list">
+                <li><span class="material-symbols-outlined">check_circle</span>Custom Logo Creation</li>
+                <li><span class="material-symbols-outlined">check_circle</span>Brand Identity</li>
+                <li><span class="material-symbols-outlined">check_circle</span>Brand Colour Systems</li>
+                <li><span class="material-symbols-outlined">check_circle</span>Typography</li>
+                <li><span class="material-symbols-outlined">check_circle</span>Brand Guidelines</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Row 2: secondary 03 & 04 -->
+          <div class="services-row">
+            <article class="service-card-compact">
+              <div class="service-card-head">
+                <span class="service-number">03 — SERVICE</span>
+                <span class="material-symbols-outlined service-icon" aria-hidden="true">draw</span>
+              </div>
+              <h3>GRAPHIC DESIGN</h3>
+              <ul>
+                <li><span class="material-symbols-outlined">arrow_right</span>Promotional Posters</li>
+                <li><span class="material-symbols-outlined">arrow_right</span>Social Media Designs</li>
+                <li><span class="material-symbols-outlined">arrow_right</span>Advertising Creatives</li>
+                <li><span class="material-symbols-outlined">arrow_right</span>Digital Banners</li>
+                <li><span class="material-symbols-outlined">arrow_right</span>Marketing Materials</li>
+              </ul>
+            </article>
+
+            <article class="service-card-compact">
+              <div class="service-card-head">
+                <span class="service-number">04 — SERVICE</span>
+                <span class="material-symbols-outlined service-icon" aria-hidden="true">devices</span>
+              </div>
+              <h3>DIGITAL CREATIVE SOLUTIONS</h3>
+              <ul>
+                <li><span class="material-symbols-outlined">arrow_right</span>Business Branding</li>
+                <li><span class="material-symbols-outlined">arrow_right</span>Digital Presence</li>
+                <li><span class="material-symbols-outlined">arrow_right</span>UI/UX Design</li>
+                <li><span class="material-symbols-outlined">arrow_right</span>Creative Visual Communication</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="portfolio-head">
+          <div class="section-head-text">
+            <span class="eyebrow">Selected concepts</span>
+            <h2 class="section-title" id="portfolio-title">Featured Portfolio</h2>
+            <p class="lead" style="margin-top:8px;">Editable showcase placeholders ready to be replaced with your live client projects as they launch.</p>
+          </div>
+
+          <div class="tablist" role="tablist" aria-label="Portfolio categories" id="portfolioTabs">
+            <button class="tab" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="websites">Websites</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="logos">Logo Designs</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="posters">Posters</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="branding">Branding</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <article class="project" data-category="websites">
+            <div class="project-media">
+              <div class="media-placeholder">Editable Website Concept Mockup</div>
+              <span class="project-tag">Websites</span>
+            </div>
+            <div class="project-body">
+              <h3>Studio Website Concept (Placeholder)</h3>
+              <p>Editable responsive business website showcase demonstrating dark-mode layout hierarchy and conversion-focused UX.</p>
+            </div>
+            <div class="project-footer">
+              <span class="slot">Editable Slot 01</span>
+              <a href="#portfolio" class="view-link">View Project <span class="material-symbols-outlined">arrow_outward</span></a>
+            </div>
+          </article>
+
+          <article class="project" data-category="logos">
+            <div class="project-media">
+              <div class="media-placeholder">Editable Logo Design Concept Mockup</div>
+              <span class="project-tag">Logo Designs</span>
+            </div>
+            <div class="project-body">
+              <h3>Monogram Identity Concept (Placeholder)</h3>
+              <p>Editable custom logo mark presentation showcasing geometric balance, tactile embossing, and scalable brand proportions.</p>
+            </div>
+            <div class="project-footer">
+              <span class="slot">Editable Slot 02</span>
+              <a href="#portfolio" class="view-link">View Project <span class="material-symbols-outlined">arrow_outward</span></a>
+            </div>
+          </article>
+
+          <article class="project" data-category="posters">
+            <div class="project-media">
+              <div class="media-placeholder">Editable Promotional Poster Concept Mockup</div>
+              <span class="project-tag">Posters</span>
+            </div>
+            <div class="project-body">
+              <h3>Promotional Poster Series (Placeholder)</h3>
+              <p>Editable campaign poster composition pairing bold typographic hierarchy with vibrant lime and purple visual accents.</p>
+            </div>
+            <div class="project-footer">
+              <span class="slot">Editable Slot 03</span>
+              <a href="#portfolio" class="view-link">View Project <span class="material-symbols-outlined">arrow_outward</span></a>
+            </div>
+          </article>
+
+          <article class="project" data-category="branding">
+            <div class="project-media">
+              <div class="media-placeholder">Editable Brand Identity System Mockup</div>
+              <span class="project-tag">Branding</span>
+            </div>
+            <div class="project-body">
+              <h3>Complete Brand System (Placeholder)</h3>
+              <p>Editable brand identity suite featuring stationery, color guidelines, and packaging direction for modern businesses.</p>
+            </div>
+            <div class="project-footer">
+              <span class="slot">Editable Slot 04</span>
+              <a href="#portfolio" class="view-link">View Project <span class="material-symbols-outlined">arrow_outward</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="eyebrow">Equal creative partners</span>
+            <h2 class="section-title" id="team-title">The Creative Minds Behind F2.</h2>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-portrait">
+              <div class="media-placeholder">Portrait placeholder for Aravinth, Graphic Designer at F2 Designer</div>
+            </div>
+            <div class="team-info">
+              <div class="team-name-row">
+                <h3>Aravinth</h3>
+                <span class="role-pill">Graphic Designer</span>
+              </div>
+              <div class="skills">
+                <span class="skill">Graphic Design</span>
+                <span class="skill">Logo Design</span>
+                <span class="skill">Website Design</span>
+                <span class="skill">UI/UX Design</span>
+                <span class="skill">Creative Branding</span>
+              </div>
+              <div class="socials">
+                <a href="#" aria-label="Aravinth on Instagram">Instagram</a>
+                <a href="#" aria-label="Aravinth on Behance">Behance</a>
+                <a href="#" aria-label="Aravinth on LinkedIn">LinkedIn</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="team-portrait">
+              <div class="media-placeholder">Portrait placeholder for Rizvana, Graphic Designer at F2 Designer</div>
+            </div>
+            <div class="team-info">
+              <div class="team-name-row">
+                <h3>Rizvana</h3>
+                <span class="role-pill">Graphic Designer</span>
+              </div>
+              <div class="skills">
+                <span class="skill">Graphic Design</span>
+                <span class="skill">Logo Creation</span>
+                <span class="skill">Poster Design</span>
+                <span class="skill">Brand Visuals</span>
+                <span class="skill">Creative Design</span>
+              </div>
+              <div class="socials">
+                <a href="#" aria-label="Rizvana on Instagram">Instagram</a>
+                <a href="#" aria-label="Rizvana on Behance">Behance</a>
+                <a href="#" aria-label="Rizvana on LinkedIn">LinkedIn</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="team-statement">
+          <div class="max-text">
+            <h3>Different Perspectives. Shared Creativity. One Team.</h3>
+            <p>
+              Both Aravinth and Rizvana collaborate equally across website creation, logo development, graphic design,
+              branding, and creative planning. Together, both partners share full responsibility for project management,
+              client communication, creative decisions, quality checking, and final delivery.
+            </p>
+          </div>
+          <a href="#contact" class="btn btn-primary">Work With Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How we work -->
+    <section class="section process-section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="eyebrow">How we work</span>
+            <h2 class="section-title" id="process-title">Our Working Process</h2>
+          </div>
+        </div>
+
+        <div class="process">
+          <div class="process-step active">
+            <span class="step-num">01 — DISCOVER</span>
+            <h3>Discover</h3>
+            <p>Understanding business requirements and client goals.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">02 — DESIGN</span>
+            <h3>Design</h3>
+            <p>Creating unique visual concepts and design layouts.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">03 — DEVELOP</span>
+            <h3>Develop</h3>
+            <p>Building responsive websites and digital experiences.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">04 — DELIVER</span>
+            <h3>Deliver</h3>
+            <p>Testing, refining, and delivering the final project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantage -->
+    <section class="section advantage" id="advantage" aria-labelledby="advantage-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="eyebrow">The F2 advantage</span>
+            <h2 class="section-title" id="advantage-title">Why Choose F2 Designer?</h2>
+          </div>
+        </div>
+
+        <div class="advantage-grid">
+          <article class="advantage-card">
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            <h3>Two Creative Minds</h3>
+            <p>Every brief benefits from dual creative perspectives, combining web development precision with graphic artistry.</p>
+          </article>
+          <article class="advantage-card">
+            <span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span>
+            <h3>Modern Design Approach</h3>
+            <p>Contemporary typography, responsive layouts, and clean motion graphics crafted for today's digital landscape.</p>
+          </article>
+          <article class="advantage-card">
+            <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+            <h3>Affordable Freelance Services</h3>
+            <p>Agency-grade creative quality without agency overhead, structured transparently for growing businesses.</p>
+          </article>
+          <article class="advantage-card">
+            <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+            <h3>Personalized Solutions</h3>
+            <p>No cookie-cutter templates; every website, logo, and campaign is tailored to your audience and goals.</p>
+          </article>
+          <article class="advantage-card">
+            <span class="material-symbols-outlined" aria-hidden="true">forum</span>
+            <h3>Direct Client Communication</h3>
+            <p>You speak directly with Aravinth and Rizvana from initial discovery through final launch.</p>
+          </article>
+          <article class="advantage-card">
+            <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+            <h3>Quality-Focused Delivery</h3>
+            <p>Both partners review every pixel, breakpoint, and brand asset before final handoff.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="testimonial-wrap">
+        <div class="testimonial-head">
+          <div class="section-head-text">
+            <span class="eyebrow">Client feedback (placeholder)</span>
+            <h2 class="section-title" id="testimonials-title">Client Testimonials</h2>
+          </div>
+          <div class="testimonial-controls">
+            <button class="icon-btn" id="prevTestimonial" aria-label="Previous testimonial">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <button class="icon-btn" id="nextTestimonial" aria-label="Next testimonial">
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <figure class="testimonial-card" style="margin:0;">
+          <span class="placeholder-tag" id="testimonialTag">Placeholder testimonial 01</span>
+          <blockquote class="testimonial-quote" style="margin:0;">
+            <p style="margin:0 0 30px;">"Sample testimonial slot — replace this text with genuine client feedback once</p>
+            <p style="margin:0;">your website development or branding project is delivered."</p>
+          </blockquote>
+          <figcaption class="testimonial-footer">
+            <div class="who">
+              <strong>Client Name (Placeholder)</strong>
+              <span>Business / Project Type</span>
+            </div>
+            <span class="counter" id="testimonialCounter">01 / 03</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-left">
+          <div class="contact-intro">
+            <span class="eyebrow">Start a project</span>
+            <h2 id="contact-title">Let's Create Something Extraordinary.</h2>
+            <p>Have a business idea? Need a website, logo, or creative design? F2 Designer is ready to bring your vision to life.</p>
+          </div>
+
+          <div class="contact-people">
+            <div class="person-card">
+              <span class="name">Aravinth — Graphic Designer</span>
+              <a href="mailto:thearavinth0309@gmail.com">thearavinth0309@gmail.com</a>
+              <a href="tel:+916384115270">+91 63841 15270</a>
+            </div>
+            <div class="person-card">
+              <span class="name">Rizvana — Graphic Designer</span>
+              <a href="mailto:mydeenrisvana786@gmail.com">mydeenrisvana786@gmail.com</a>
+              <a href="tel:+916379203054">+91 63792 03054</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="enquiry">
+          <form id="enquiryForm" novalidate>
+            <div class="field">
+              <label for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <div class="control">
+                <input id="fullName" name="name" type="text" placeholder="Your full name" autocomplete="name" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+              <div class="control">
+                <input id="email" name="email" type="email" placeholder="you@business.com" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="field full">
+              <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+              <div class="control">
+                <input id="phone" name="phone" type="tel" placeholder="+91 00000 00000" autocomplete="tel" inputmode="tel" required />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                <span id="submitLabel">Send Enquiry</span>
+                <span class="material-symbols-outlined" aria-hidden="true" id="submitIcon">send</span>
+              </button>
+              <a href="https://wa.me/910000000000" class="whatsapp-link" target="_blank" rel="noopener">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                <span>Contact Us on WhatsApp</span>
+              </a>
+            </div>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-name">F2 DESIGNER</span>
+          <span class="tagline">"Two Minds. One Creative Vision."</span>
+          <span class="services-line">Website Design | Logo Design | Graphic Design | Branding</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#team">Team</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="copy">© 2026 F2 Designer. Creative Design &amp; Digital Development Studio.</span>
+        <div class="socials">
+          <a href="#">Instagram</a>
+          <a href="#">Behance</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* ---------- Configuration ---------- */
+      var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxM_WyT3ZEhAz5QsNNLQnEuGIE4lo1HyFSA-IU-AFvyh4_nqhSwUpJtkc2_3d2tMQLe/exec";
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      document.documentElement.classList.add("js");
+
+      /* ---------- Mobile navigation ---------- */
+      var header = document.getElementById("siteHeader");
+      var toggle = document.getElementById("menuToggle");
+      var toggleIcon = toggle.querySelector(".material-symbols-outlined");
+
+      function setMenu(open) {
+        header.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        toggleIcon.textContent = open ? "close" : "menu";
+      }
+      toggle.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
+      document.querySelectorAll(".primary-nav a").forEach(function (link) {
+        link.addEventListener("click", function () { setMenu(false); });
+      });
+
+      /* ---------- Active nav link on scroll ---------- */
+      var navLinks = document.querySelectorAll(".primary-nav a[href^='#']");
+      var sectionIds = ["services", "portfolio", "team", "contact"];
+      function updateActiveLink() {
+        var current = "top";
+        var offset = window.scrollY + 120;
+        sectionIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && el.offsetTop <= offset) current = id;
+        });
+        navLinks.forEach(function (a) {
+          var target = a.getAttribute("href").slice(1);
+          a.classList.toggle("active", target === current || (current === "top" && target === "top"));
+        });
+      }
+      window.addEventListener("scroll", updateActiveLink, { passive: true });
+      updateActiveLink();
+
+      /* ---------- Portfolio filter tabs ---------- */
+      var tabs = document.querySelectorAll("#portfolioTabs .tab");
+      var projects = document.querySelectorAll("#portfolioGrid .project");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var filter = tab.getAttribute("data-filter");
+          tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
+          projects.forEach(function (p) {
+            p.hidden = !(filter === "all" || p.getAttribute("data-category") === filter);
+          });
+        });
+      });
+
+      /* ---------- Testimonial placeholder carousel ---------- */
+      var counter = document.getElementById("testimonialCounter");
+      var tag = document.getElementById("testimonialTag");
+      var prev = document.getElementById("prevTestimonial");
+      var next = document.getElementById("nextTestimonial");
+      var total = 3, index = 0;
+      function renderTestimonial() {
+        var n = String(index + 1).padStart(2, "0");
+        counter.textContent = n + " / " + String(total).padStart(2, "0");
+        tag.textContent = "Placeholder testimonial " + n;
+      }
+      prev.addEventListener("click", function () { index = (index - 1 + total) % total; renderTestimonial(); });
+      next.addEventListener("click", function () { index = (index + 1) % total; renderTestimonial(); });
+
+      /* ---------- Scroll-triggered reveal ---------- */
+      var revealEls = document.querySelectorAll(".section, .service-card, .service-card-compact, .project, .team-card, .team-statement, .process-step, .advantage-card, .testimonial-card, .enquiry, .contact-left");
+      revealEls.forEach(function (el) { el.classList.add("reveal"); });
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+
+      /* ---------- Enquiry form (Google Apps Script) ---------- */
+      var form = document.getElementById("enquiryForm");
+      var statusEl = document.getElementById("formStatus");
+      var submitBtn = document.getElementById("submitBtn");
+      var submitLabel = document.getElementById("submitLabel");
+      var submitIcon = document.getElementById("submitIcon");
+      var submitting = false;
+
+      function setStatus(message, isError) {
+        statusEl.textContent = message;
+        statusEl.classList.toggle("is-error", !!isError);
+      }
+      function setLoading(loading) {
+        submitting = loading;
+        submitBtn.disabled = loading;
+        submitBtn.classList.toggle("is-loading", loading);
+        submitLabel.textContent = loading ? "Sending..." : "Send Enquiry";
+        submitIcon.textContent = loading ? "progress_activity" : "send";
+      }
+      function showSuccess() {
+        setLoading(false);
+        form.reset();
+        setStatus("Thank you! Your details have been sent. We'll be in touch soon.", false);
+      }
+      function showError() {
+        setLoading(false);
+        setStatus("Sorry, we couldn't send your enquiry. Please check your connection and try again.", true);
+      }
+
+      function validate(name, email, phone) {
+        if (!name) return "Please enter your full name.";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please enter a valid email address.";
+        var digits = phone.replace(/[\s\-()]/g, "");
+        if (!/^\+?\d{7,15}$/.test(digits)) return "Please enter a valid phone number.";
+        return "";
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (submitting) return;
+
+        var name = form.fullName.value.trim();
+        var email = form.email.value.trim();
+        var phone = form.phone.value.trim();
+
+        var error = validate(name, email, phone);
+        if (error) { setStatus(error, true); return; }
+
+        setLoading(true);
+        setStatus("", false);
+
+        var params = new URLSearchParams({ name: name, email: email, phone: phone });
+        var url = SCRIPT_URL + "?" + params;
+
+        fetch(url, { method: "GET", mode: "no-cors" })
+          .then(function () { showSuccess(); })
+          .catch(function () { showError(); });
+      });
+    })();
+  </script>
+</body>
+</html>
